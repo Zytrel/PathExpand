@@ -1,0 +1,62 @@
+
+
+                            Path Expand v0.05b
+
+
+            Copyright (c) by Tobias Melchers tmelchers@gmx.net
+
+            http://home.t-online.de/home/tmelchers/pathexpand/
+
+History:
+
+  Legend:
+    # - Comment
+    + - New feature
+    * - Modified feature
+    ! - Fixed bug
+
+  Changes are listed in reverse order. (Newer changes first)
+
+Version 0.05 (16.08.2000)
+  +  If uninstall fails Path Expand will now disable the resident copy.
+  +  Disabled-switch added: Use "PATHEXP.COM /D" to disable TSR and
+     "PATHEXP.COM /d" to enable TSR.
+  !  A major bug caused Path Expand to crash if a program was waiting for
+     input and the tab-key was hit. Fixed.
+  !  Under certain circumstances Path Expand added quotes where no quotes
+     are neccessary. Fixed.
+  !  Executables-only search didn't work if the file is enclosed with quotes.
+     Fixed.
+
+Version 0.04 (01.08.2000)
+  +  Support for long filenames added.
+  !  If pressing the TAB key made the screen scroll up one line, Path
+     Expand didn't work properly. Fixed.
+  !  Path Expand didn't work with video modes that didn't have exactly 80
+     columns. Fixed.
+
+Version 0.03 (30.03.1999)
+  +  Command-line parsing added. (Type "PATHEXP.COM /H" to get an option-
+     listing)
+  !  If DosKey was not resident, Path Expand didn't function properly.
+     Fixed. (If DosKey is not resident, Path Expand now will not install
+     and exit with an error message)
+  *  Path Expand is no longer removed by second execution. Use
+     "PATHEXP.COM /U" to uninstall.
+
+Version 0.02 (25.03.1999)
+  +  If more than one matching file was found, Path Expand now will
+     expand at least the chars which are matched by all files.
+  +  If no command is given, Path Expand will now only search for
+     executables (*.BAT; *.COM; *.EXE) and directories.
+  +  If the final match was found, Path Expand now adds a space to the
+     filename or a backslash to a directory.
+  !  If the last char of the dos-prompt is not ">", Path Expand
+     does not return any matches if the filename has been entered directly
+     after the dos-prompt. Fixed.
+  *  Uninstall procedure now more secure.
+
+Version 0.01 (09.12.1998)
+  #  First running version of Path Expand. Never released.
+
+#EOF#

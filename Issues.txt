@@ -1,0 +1,20 @@
+
+
+                            Path Expand v0.05b
+
+
+            Copyright (c) by Tobias Melchers tmelchers@gmx.net
+
+            http://home.t-online.de/home/tmelchers/pathexpand/
+
+Knows Bugs/Issues:
+
+  -  On network drives (Samba v2.0.7) the executables/directories-only search
+     returns any file matching the search pattern. Seems as the dir-only flag
+     is not honoured.
+  -  When doing an executables/directories-only search and there is a
+     directory (e.g. "PATHEXP") and a filename (e.g. "PATHEXP.COM")
+     that differ only by the extension, Path Expand doesn't expand the files
+     extension even if entered manually.
+
+#EOF#

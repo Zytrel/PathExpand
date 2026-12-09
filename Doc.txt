@@ -1,0 +1,88 @@
+
+
+                            Path Expand v0.05b
+
+
+            Copyright (c) by Tobias Melchers tmelchers@gmx.net
+
+            http://home.t-online.de/home/tmelchers/pathexpand/
+
+
+Introduction
+------------
+Path Expand is a little DOS-utility that expands an incomplete path name
+to a valid or the best matching one, if the tab-key is hit.
+The inspiration for this utility (obviously?) came from my work with
+Linux, where this function is - in contrast to dos - some kind of a
+standard.
+
+
+Installation
+------------
+Simply copy the file "PATHEXP.COM" to the desired location
+(e.g. "c:\utilities") and add an entry to your "autoexec.bat" that loads
+DosKey with the insert-option enabled
+(e.g. "c:\windows\command\doskey /insert > NUL").
+If you want Path Expand to be loaded with the start of "COMMAND.COM",
+simply execute it with the option "/K\utilities\pathexp.com" (instead of
+"\utilities\" insert your location of Path Expand).
+
+
+Usage
+-----
+The first execution of "PATHEXP.COM" will install the TSR if no resident
+copy is found. If a copy of Path Expand is already active Path Expand
+will only do a status report upon execution.
+To remove the resident copy use "PATHEXP.COM /U". The uninstall-procedure
+will fail if further TSRs have been installed after Path Expand which
+install their own routines at INT 09h, INT 21h or INT 28h.
+
+To activate the TSR simply type the beginning of a file-name or a
+directory and hit the tab-key. Path Expand will try to expand the given
+name to the best match between all files beginning with the given string.
+
+If an incomplete path-name is entered directly after the dos-prompt, Path
+Expand will only search for executables (*.BAT; *.COM; *.EXE) and
+directories, assuming that the user wants to execute s.th. as no command
+was given. ;)
+
+E.g.: There are two files: "PATHEXP.COM" and "PATHEXP.DOC" <g>. If
+  "EDIT PAT" is entered at the dos-prompt, hitting the tab-key would result
+  in "PATHEXP." as this would be the best match between the two files.
+  If only "PAT" is entered the result would be "PATHEXP.COM" as this is
+  the only matching executable.
+
+
+Command-line options
+--------------------
+Path Expand knows the following command-line options:
+
+  -D,-d     Toggles disabled switch. "-D" is autoperformed if an uninstall
+            attempt fails.
+  -H,-?     Displays a help screen with an option listing.
+  -L,-l     Toggles long filename support (Only necessary in special
+            cases as Path Expand detects itself whether to use long
+            filenames or not)
+  -P,-p     Toggles whether expanded directories will be terminated with
+            a path separator. E.g.: "WIN" will result in "WINDOWS\" with
+            this feature enabled.
+  -S,-s     Toggles whether final matches will be terminated with a space.
+            E.g.: "AUTO" will result in "AUTOEXEC.BAT_" with this feature
+            enabled.
+  -U        Tries to remove the resident copy of Path Expand
+
+Some options are case sensitive. When toggling a switch the uppercase
+letter will enable it while the lowercase letter will disable the option.
+
+If Path Expand is already resident and a switch is toggled by command-
+line, the options of the resident copy will be updated.
+
+
+Copyright/Warranty
+------------------
+Path Expand is freeware. That means you may distribute it freely as long
+as the contents of the archive are not changed.
+Path Expand comes without any warranties.
+If you encounter any bugs please report to <tmelchers@gmx.net>.
+
+#EOF#
